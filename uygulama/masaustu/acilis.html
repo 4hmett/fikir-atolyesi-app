@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Fikir Atölyesi</title>
+<style>
+  :root {
+    --zemin: #F5F5F7; --yazi: #1D1D1F; --ikincil: #6E6E73; --kart: #FFFFFF;
+    --mavi: #0A84FF; --cizgi: rgba(0,0,0,.08);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --zemin: #000000; --yazi: #F5F5F7; --ikincil: #98989D; --kart: #1C1C1E; --cizgi: rgba(255,255,255,.1); }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--zemin); color: var(--yazi);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    display: grid; place-items: center; user-select: none; -webkit-user-select: none;
+  }
+  .baslik-alani { position: fixed; inset: 0 0 auto 0; height: 44px; -webkit-app-region: drag; }
+  main { display: grid; justify-items: center; gap: 14px; padding: 24px; max-width: 460px; text-align: center; }
+  img { width: 96px; height: 96px; filter: drop-shadow(0 6px 14px rgba(10,132,255,.25)); }
+  h1 { margin: 6px 0 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--ikincil); }
+  .durum { display: flex; align-items: center; gap: 10px; color: var(--ikincil); font-size: 15px; }
+  .donen { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--cizgi); border-top-color: var(--mavi); animation: don .8s linear infinite; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  .hata { display: none; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 16px 18px; color: var(--yazi); text-align: left; white-space: pre-wrap; word-break: break-word; }
+  button {
+    -webkit-app-region: no-drag; font: inherit; font-weight: 500; color: #fff; background: var(--mavi);
+    border: 0; border-radius: 980px; padding: 8px 20px; cursor: pointer; display: none;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible { outline: 3px solid rgba(10,132,255,.45); outline-offset: 2px; }
+  .gunluk { display: none; font-size: 12px; }
+  body.hatali .durum { display: none; }
+  body.hatali .hata, body.hatali button, body.hatali .gunluk { display: block; }
+</style>
+</head>
+<body>
+  <div class="baslik-alani"></div>
+  <main>
+    <img src="simge.png" alt="Fikir Atölyesi">
+    <h1>Fikir Atölyesi</h1>
+    <div class="durum"><span class="donen" aria-hidden="true"></span><span id="durum-yazi">Açılıyor…</span></div>
+    <p id="alt-yazi"></p>
+    <div class="hata" id="hata" role="alert"></div>
+    <button id="tekrar" type="button">Tekrar dene</button>
+    <p class="gunluk">Ayrıntılar: uygulama/veri/masaustu.log</p>
+  </main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const durum = q.get("durum") || "aciliyor";
+  if (durum === "hazirlaniyor") {
+    document.getElementById("durum-yazi").textContent = "İlk açılış hazırlanıyor…";
+    document.getElementById("alt-yazi").textContent = "Uygulama derleniyor; bu birkaç dakika sürebilir.";
+  } else if (durum === "hata") {
+    document.body.classList.add("hatali");
+    document.querySelector("h1").textContent = "Fikir Atölyesi açılamadı";
+    document.getElementById("hata").textContent = q.get("mesaj") || "Bilinmeyen bir hata oluştu.";
+    const dugme = document.getElementById("tekrar");
+    dugme.addEventListener("click", () => {
+      document.body.classList.remove("hatali");
+      document.querySelector("h1").textContent = "Fikir Atölyesi";
+      document.getElementById("durum-yazi").textContent = "Açılıyor…";
+      if (window.masaustu && window.masaustu.tekrarDene) window.masaustu.tekrarDene();
+    });
+    dugme.focus();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Kişisel veri: veritabanı (fikirler, şifre özetleri, oturumlar), günlükler, Claude çalışma kayıtları
+uygulama/veri/
+*.db
+*.db-wal
+*.db-shm
+*.log
+yedek/
+
+# Gizli bilgiler
+.env*
+*.pem
+.claude/settings.local.json
+uygulama/.claude/settings.local.json
+
+# İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini

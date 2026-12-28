@@ -1,0 +1,463 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Fikir Atölyesi — Apple (macOS / iOS) tasarım dili
+   Renkler sistem renkleridir; açık ve koyu mod prefers-color-scheme ile.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light dark;
+
+  --c-bg: #f5f5f7;
+  --c-bg-grouped: #f2f2f7;
+  --c-surface: #ffffff;
+  --c-surface-2: #f2f2f7;
+  --c-label: #1d1d1f;
+  --c-label-secondary: rgba(60, 60, 67, 0.6);
+  --c-label-tertiary: rgba(60, 60, 67, 0.3);
+  --c-separator: rgba(60, 60, 67, 0.18);
+  --c-fill: rgba(120, 120, 128, 0.12);
+  --c-fill-2: rgba(120, 120, 128, 0.2);
+  --c-segment: #ffffff;
+  --c-sidebar: rgba(255, 255, 255, 0.7);
+  --c-glass: rgba(245, 245, 247, 0.72);
+  --c-tabbar: rgba(249, 249, 251, 0.82);
+
+  --c-blue: #007aff;
+  --c-green: #34c759;
+  --c-orange: #ff9500;
+  --c-red: #ff3b30;
+  --c-yellow: #ffcc00;
+  --c-teal: #30b0c7;
+  --c-indigo: #5856d6;
+  --c-purple: #af52de;
+  --c-gray: #8e8e93;
+
+  /* Yazı için yüksek karşıtlıklı tonlar (Apple "Increased Contrast" değerleri) */
+  --ink-blue: #0062cc;
+  --ink-green: #248a3d;
+  --ink-orange: #c93400;
+  --ink-red: #d70015;
+  --ink-yellow: #a05a00;
+  --ink-teal: #0071a4;
+  --ink-indigo: #3634a3;
+  --ink-purple: #8944ab;
+  --ink-gray: #6c6c70;
+
+  --golge-widget: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+  --golge-kart: 0 0.5px 1px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --golge-sheet: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 24px 64px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --golge-segment: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+
+  --hair: 1px;
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hair: 0.5px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #000000;
+    --c-bg-grouped: #000000;
+    --c-surface: #1c1c1e;
+    --c-surface-2: #2c2c2e;
+    --c-label: #f5f5f7;
+    --c-label-secondary: rgba(235, 235, 245, 0.6);
+    --c-label-tertiary: rgba(235, 235, 245, 0.3);
+    --c-separator: rgba(84, 84, 88, 0.55);
+    --c-fill: rgba(120, 120, 128, 0.24);
+    --c-fill-2: rgba(120, 120, 128, 0.36);
+    --c-segment: #636366;
+    --c-sidebar: rgba(28, 28, 30, 0.6);
+    --c-glass: rgba(0, 0, 0, 0.66);
+    --c-tabbar: rgba(22, 22, 24, 0.8);
+
+    --c-blue: #0a84ff;
+    --c-green: #30d158;
+    --c-orange: #ff9f0a;
+    --c-red: #ff453a;
+    --c-yellow: #ffd60a;
+    --c-teal: #40c8e0;
+    --c-indigo: #5e5ce6;
+    --c-purple: #bf5af2;
+    --c-gray: #8e8e93;
+
+    --ink-blue: #409cff;
+    --ink-green: #30d158;
+    --ink-orange: #ff9f0a;
+    --ink-red: #ff6961;
+    --ink-yellow: #ffd60a;
+    --ink-teal: #5de6ff;
+    --ink-indigo: #7d7aff;
+    --ink-purple: #da8fff;
+    --ink-gray: #aeaeb2;
+
+    --golge-widget: 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --golge-kart: 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+    --golge-sheet: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 24px 64px rgba(0, 0, 0, 0.6);
+    --golge-segment: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Inter",
+    "Segoe UI Variable", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  --color-bg: var(--c-bg);
+  --color-grouped: var(--c-bg-grouped);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-label: var(--c-label);
+  --color-label-secondary: var(--c-label-secondary);
+  --color-label-tertiary: var(--c-label-tertiary);
+  --color-separator: var(--c-separator);
+  --color-fill: var(--c-fill);
+  --color-fill-2: var(--c-fill-2);
+  --color-segment: var(--c-segment);
+
+  --color-blue: var(--c-blue);
+  --color-green: var(--c-green);
+  --color-orange: var(--c-orange);
+  --color-red: var(--c-red);
+  --color-yellow: var(--c-yellow);
+  --color-teal: var(--c-teal);
+  --color-indigo: var(--c-indigo);
+  --color-purple: var(--c-purple);
+  --color-gray: var(--c-gray);
+
+  --color-ink-blue: var(--ink-blue);
+  --color-ink-green: var(--ink-green);
+  --color-ink-orange: var(--ink-orange);
+  --color-ink-red: var(--ink-red);
+  --color-ink-yellow: var(--ink-yellow);
+
+  --shadow-widget: var(--golge-widget);
+  --shadow-kart: var(--golge-kart);
+  --shadow-sheet: var(--golge-sheet);
+  --shadow-segment: var(--golge-segment);
+
+  --animate-belir: belir 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes belir {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cark {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+@keyframes nabiz {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+/* ---------- Akışkan ölçek (büyük pencere) ----------
+   Arayüz 1280px genişliğe göre tasarlanmıştır. Pencere büyüdükçe kök öğeye Chromium'un
+   standart CSS `zoom`'u uygulanır: yazılar, kutular, SVG simgeler, gölgeler ve boşluklar
+   aynı oranda büyür (Retina'daki gibi keskin; bitmap büyütmesi değildir). Medya sorguları
+   gerçek pencere boyutuyla çalışır; kısa pencerede büyütme yükseklikle de sınırlanır.
+   `zoom` altında vh/vw birimleri de büyür; bu yüzden ekran yüksekliği gereken yerde
+   `min-h-ekran` / `h-ekran` (100dvh / ölçek) kullanılır. Electron başlık katmanı (44px)
+   gerçek piksel olduğundan masaüstü kuralları da ölçeğe bölünür. */
+:root {
+  --olcek: 1;
+}
+@media (min-width: 1400px) and (min-height: 700px) { :root { --olcek: 1.05; } }
+@media (min-width: 1500px) and (min-height: 740px) { :root { --olcek: 1.1; } }
+@media (min-width: 1600px) and (min-height: 800px) { :root { --olcek: 1.15; } }
+@media (min-width: 1720px) and (min-height: 860px) { :root { --olcek: 1.2; } }
+@media (min-width: 1840px) and (min-height: 900px) { :root { --olcek: 1.25; } }
+@media (min-width: 2100px) and (min-height: 1040px) { :root { --olcek: 1.35; } }
+@media (min-width: 2400px) and (min-height: 1200px) { :root { --olcek: 1.5; } }
+@media (min-width: 2800px) and (min-height: 1400px) { :root { --olcek: 1.7; } }
+
+html {
+  zoom: var(--olcek);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+@utility min-h-ekran {
+  min-height: calc(100dvh / var(--olcek));
+}
+@utility h-ekran {
+  height: calc(100dvh / var(--olcek));
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-label);
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.009em;
+  /* Inter'i SF Pro'ya yaklaştır: optik boyut (büyük başlıkta "Display" kesimi), düz rakam, bağlamsal biçimler */
+  font-optical-sizing: auto;
+  font-feature-settings: "kern", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-blue) 28%, transparent);
+}
+
+/* ---------- Yardımcı sınıflar ---------- */
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* İnce (hairline) ayırıcılar — Retina ekranlarda 0.5px */
+@utility hairline-b {
+  border-bottom: var(--hair) solid var(--c-separator);
+}
+@utility hairline-t {
+  border-top: var(--hair) solid var(--c-separator);
+}
+@utility hairline-r {
+  border-right: var(--hair) solid var(--c-separator);
+}
+@utility hairline {
+  border: var(--hair) solid var(--c-separator);
+}
+
+/* Buzlu cam */
+@utility cam {
+  background-color: var(--c-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Basma geri bildirimi */
+@utility basma {
+  transition-property: opacity, transform, background-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  &:active {
+    opacity: 0.7;
+    transform: scale(0.98);
+  }
+}
+
+/* Odak halkası: 3px mavi %40 */
+@utility odak {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-blue) 40%, transparent);
+  }
+}
+
+/* macOS metin alanı */
+@utility alan {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--c-surface);
+  border: var(--hair) solid var(--c-separator);
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  padding: 7px 11px;
+  font-size: 15px;
+  color: var(--c-label);
+  outline: none;
+  transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
+  &::placeholder {
+    color: var(--c-label-tertiary);
+  }
+  &:focus {
+    border-color: color-mix(in srgb, var(--c-blue) 70%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-blue) 40%, transparent);
+  }
+}
+
+/* Gruplanmış liste içindeki satır alanı (iOS Ayarlar) */
+@utility alan-satir {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+  color: var(--c-label);
+  outline: none;
+  &::placeholder {
+    color: var(--c-label-tertiary);
+  }
+}
+
+@utility etiket {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-label-secondary);
+}
+
+/* iOS kaydırıcı (slider) */
+.kaydirici {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  --dolu: 0%;
+}
+.kaydirici::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--c-blue) var(--dolu), var(--c-fill-2) var(--dolu));
+}
+.kaydirici::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-fill-2);
+}
+.kaydirici::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--c-blue);
+}
+.kaydirici::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+.kaydirici::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12);
+}
+.kaydirici:focus-visible {
+  outline: none;
+}
+.kaydirici:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-blue) 40%, transparent), 0 6px 13px rgba(0, 0, 0, 0.12);
+}
+
+/* Açılır seçim (macOS popup düğmesi) */
+.secim {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 7px;
+  background-color: var(--c-fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6 6 3.5 8.5 6M3.5 10 6 12.5 8.5 10'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 10px 14px;
+  padding: 5px 26px 5px 10px;
+  font-size: 14px;
+  color: var(--c-label);
+  outline: none;
+  cursor: pointer;
+  max-width: 100%;
+}
+.secim:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-blue) 40%, transparent);
+}
+
+/* Kaydırma çubuğunu gizle (yatay süzgeç şeritleri) */
+.serit {
+  scrollbar-width: none;
+}
+.serit::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Masaüstü uygulaması (Electron, docs/MASAUSTU.md) ----------
+   Preload <html data-masaustu="1"> ayarlar. Yalnızca CSS ile çalışır (hydration'a dokunmaz);
+   tarayıcı sürümünde bu bölümün hiçbir kuralı etkili değildir. */
+
+/* Pencere zemini body ile aynı: açılışta beyaz parlama olmasın */
+html[data-masaustu="1"] {
+  background-color: var(--c-bg);
+}
+
+/* Birleşik başlık: araç çubuğu 44px, sürüklenebilir, sağda pencere düğmelerine 140px yer */
+html[data-masaustu="1"] .masaustu-arac {
+  -webkit-app-region: drag;
+  padding-right: calc(140px / var(--olcek));
+}
+html[data-masaustu="1"] .masaustu-arac-ic {
+  height: calc(44px / var(--olcek));
+}
+
+/* Kenar çubuğunun logo satırı başlık alanının parçası */
+html[data-masaustu="1"] .masaustu-logo {
+  -webkit-app-region: drag;
+  height: calc(44px / var(--olcek));
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Giriş sayfası: üst 44px boyunca görünmez sürükleme şeridi */
+.masaustu-serit {
+  display: none;
+}
+html[data-masaustu="1"] .masaustu-serit {
+  display: block;
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: calc(44px / var(--olcek));
+  z-index: 50;
+  -webkit-app-region: drag;
+}
+
+/* Sürüklenebilir alandaki etkileşimli öğeler tıklanabilir kalır */
+html[data-masaustu="1"]
+  :is(a, button, input, select, textarea, label, summary, [role="button"], [role="search"], [role="tab"], [contenteditable], nav[aria-label]) {
+  -webkit-app-region: no-drag;
+}
+
+/* Yerel uygulama hissi: kabukta metin seçilmez, içerikte seçilir */
+html[data-masaustu="1"] :is(.masaustu-kabuk, .masaustu-arac, button, [role="button"], label) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html[data-masaustu="1"] :is(input, textarea, [contenteditable="true"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html[data-masaustu="1"] :is(.masaustu-kabuk, .masaustu-arac) a {
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
